@@ -32,3 +32,7 @@ data/
 .vscode/
 .idea/
 .DS_Store
+
+# Exported stop list for the local web page (built in CI)
+web/stops.json
+web/meta.json

@@ -1,0 +1,101 @@
+# Builds and tests the Haskell code, exports the newest Rīgas Satiksme stop
+# list to JSON and publishes the stop-search page on GitHub Pages.
+#
+# Pull requests only build and test; pushes to main, the daily run and manual
+# runs also deploy. The daily run picks up new timetables, which the city
+# publishes about once a month.
+
+name: Build and deploy page
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *" # every day, 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  # a newer PR push replaces an older check; a deploy always finishes
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The open data portal's dataset with the monthly GTFS archives.
+  DATASET_API: https://data.gov.lv/dati/api/3/action/package_show?id=6d78358a-0095-4ce3-b119-6cde5d0ac54f
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: haskell-actions/setup@v2
+        id: haskell
+        with:
+          ghc-version: "9.10"
+          cabal-version: latest
+
+      - name: Resolve dependencies
+        run: |
+          cabal update
+          cabal build all --enable-tests --dry-run
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.haskell.outputs.cabal-store }}
+          key: cabal-${{ runner.os }}-${{ steps.haskell.outputs.ghc-version }}-${{ hashFiles('dist-newstyle/cache/plan.json') }}
+          restore-keys: cabal-${{ runner.os }}-${{ steps.haskell.outputs.ghc-version }}-
+
+      - name: Build
+        run: cabal build all --enable-tests
+
+      - name: Test Haskell
+        run: cabal test --test-show-details=direct
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test web search
+        run: node --test web/search.test.mjs
+
+      - name: Download newest timetable
+        run: |
+          mkdir -p data
+          curl -fsSL --retry 3 "$DATASET_API" -o data/dataset.json
+          # newest ZIP resource by creation date
+          jq -r '.result.resources
+                 | map(select((.url // "") | test("\\.zip$"; "i")))
+                 | sort_by(.created) | last
+                 | {source: .name, published: .created, url: .url}' data/dataset.json > data/meta.json
+          cat data/meta.json
+          curl -fsSL --retry 3 "$(jq -r .url data/meta.json)" -o data/gtfs.zip
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp web/index.html web/app.js web/search.js web/style.css _site/
+          jq '{source, published}' data/meta.json > _site/meta.json
+          cabal run riga-route -- export data/gtfs.zip _site/stops.json
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
