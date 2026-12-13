@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RigaRoute – stop search</title>
+  <meta name="description" content="Find Riga public transport stops by name, without diacritics and with typos forgiven.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>RigaRoute</h1>
+      <p class="lead">Find a Riga public transport stop. Type without Latvian letters, typos are forgiven.</p>
+    </header>
+
+    <form id="search" role="search" autocomplete="off">
+      <label for="query">Stop name</label>
+      <input id="query" name="q" type="search" placeholder="e.g. centraltirgus" autofocus disabled>
+    </form>
+
+    <p id="status" aria-live="polite">Loading stops…</p>
+    <ol id="results"></ol>
+
+    <footer>
+      <p id="source"></p>
+      <p>
+        Timetable: <a href="https://data.gov.lv/dati/lv/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam">Rīgas Satiksme open data</a> (CC0 1.0).
+        Stop list exported by the Haskell code in <a href="https://github.com/jusanova/riga-route">riga-route</a>.
+      </p>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

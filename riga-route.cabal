@@ -24,10 +24,12 @@ library
   import:           warnings
   hs-source-dirs:   src
   exposed-modules:
+    RigaRoute.Export
     RigaRoute.Gtfs.Parse
     RigaRoute.Gtfs.Types
     RigaRoute.Search
   build-depends:
+    , aeson        >=2.0   && <2.3
     , base         >=4.14  && <5
     , bytestring   >=0.10  && <0.13
     , cassava      >=0.5.2 && <0.6
@@ -42,6 +44,7 @@ executable riga-route
   main-is:          Main.hs
   build-depends:
     , base
+    , bytestring
     , riga-route
     , text
 
@@ -52,9 +55,11 @@ test-suite riga-route-test
   hs-source-dirs:   test
   main-is:          Spec.hs
   other-modules:
+    RigaRoute.ExportSpec
     RigaRoute.ParseSpec
     RigaRoute.SearchSpec
   build-depends:
+    , aeson
     , base
     , bytestring
     , hspec        >=2.10 && <3
