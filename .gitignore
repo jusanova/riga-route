@@ -21,3 +21,14 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+# Cabal build output
+dist-newstyle/
+
+# Downloaded timetable data (not committed)
+data/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
