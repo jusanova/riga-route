@@ -33,6 +33,9 @@ data/
 .idea/
 .DS_Store
 
-# Exported stop list for the local web page (built in CI)
+# Timetable data for the local web page (built in CI)
 web/stops.json
+web/routes.json
+web/calendar.json
 web/meta.json
+web/departures/

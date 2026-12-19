@@ -1,5 +1,6 @@
-# Builds and tests the Haskell code, exports the newest Rīgas Satiksme stop
-# list to JSON and publishes the stop-search page on GitHub Pages.
+# Builds and tests the Haskell code, turns the newest Rīgas Satiksme
+# timetable into JSON (stops, routes, calendar, departure boards) and
+# publishes the stop-search page on GitHub Pages.
 #
 # Pull requests only build and test; pushes to main, the daily run and manual
 # runs also deploy. The daily run picks up new timetables, which the city
@@ -60,8 +61,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Test web search
-        run: node --test web/search.test.mjs
+      - name: Test web page logic
+        run: node --test web/search.test.mjs web/departures.test.mjs
 
       - name: Download newest timetable
         run: |
@@ -78,9 +79,9 @@ jobs:
       - name: Build site
         run: |
           mkdir -p _site
-          cp web/index.html web/app.js web/search.js web/style.css _site/
+          cp web/index.html web/app.js web/search.js web/departures.js web/style.css _site/
           jq '{source, published}' data/meta.json > _site/meta.json
-          cabal run riga-route -- export data/gtfs.zip _site/stops.json
+          cabal run riga-route -- site data/gtfs.zip _site
 
       - uses: actions/upload-pages-artifact@v3
         with:

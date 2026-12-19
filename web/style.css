@@ -81,32 +81,114 @@ input:focus {
 }
 
 #results li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.1rem 1rem;
-  padding: 0.75rem 0;
   border-bottom: 1px solid var(--line);
 }
 
-.name { font-weight: 600; }
+summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::before {
+  content: "▸";
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+details[open] summary::before { transform: rotate(90deg); }
+
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.name { font-weight: 600; flex: 1; }
 
 .quality {
-  justify-self: end;
   font-size: 0.8rem;
   color: var(--muted);
 }
 
-.ids {
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
   font-size: 0.85rem;
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  padding-left: 1.4rem;
 }
 
+.ids { font-variant-numeric: tabular-nums; }
+
 .maps {
-  justify-self: end;
   display: flex;
   gap: 0.6rem;
+}
+
+.departures {
+  padding: 0.5rem 0 1rem 1.4rem;
+}
+
+.note {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.board td {
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.board tr:first-child td { border-top: none; }
+
+.time, .wait {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.time { font-weight: 600; width: 3.5rem; }
+
+.wait {
+  text-align: right;
+  color: var(--muted);
   font-size: 0.85rem;
+}
+
+.headsign { width: 100%; }
+
+.badge {
+  display: inline-block;
+  min-width: 2.8rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.3rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: nowrap;
+  background: var(--line);
+  color: var(--fg);
+}
+
+/* numbers repeat across vehicle types (bus 3, trolleybus 3), so the
+   type is written out, not left to the colour alone */
+.badge .kind {
+  font-weight: 500;
+  font-size: 0.75rem;
+  opacity: 0.9;
 }
 
 a { color: var(--accent); }

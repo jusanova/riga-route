@@ -1,0 +1,4 @@
+-- Build the tests together with everything else, so switching between
+-- `cabal run` and `cabal test` does not reconfigure and rebuild the library.
+packages: .
+tests: True
