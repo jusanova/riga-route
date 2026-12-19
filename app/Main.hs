@@ -11,8 +11,8 @@ cabal run riga-route -- departures data/gtfs.zip centraltirgus
 cabal run riga-route -- site       data/gtfs.zip web
 @
 
-This program only reads arguments, calls the library and prints results.
-Later the same library functions are called from AWS Lambda instead.
+This program only reads arguments, calls the library and prints results
+or writes files; the logic is in the library.
 -}
 module Main (main) where
 
