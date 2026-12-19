@@ -1,11 +1,11 @@
 cabal-version:      3.0
 name:               riga-route
 version:            0.1.0.0
-synopsis:           Route planning for Riga public transport, running on AWS
+synopsis:           Timetable for Riga public transport: stop search and departures
 description:
-  RigaRoute reads the official Rīgas Satiksme timetable (GTFS) and answers
-  questions about stops, departures and routes. The core is pure Haskell;
-  it runs locally as a command-line tool and in the cloud on AWS Lambda.
+  RigaRoute reads the official Rīgas Satiksme timetable (GTFS), finds stops
+  by name and shows their next departures. The core is pure Haskell; it runs
+  as a command-line tool and prepares the data for a static web page.
 license:            Apache-2.0
 license-file:       LICENSE
 author:             Jekaterina Larionova
@@ -19,7 +19,7 @@ common warnings
   ghc-options:      -Wall
   default-language: Haskell2010
 
--- The logic: GTFS parsing and stop search. Pure functions, no AWS code.
+-- The logic: GTFS parsing, stop search, calendar and departures. Pure functions.
 library
   import:           warnings
   hs-source-dirs:   src

@@ -1,31 +1,29 @@
 # RigaRoute
 
-A cloud service that plans trips on Riga public transport, written in Haskell
-and running on AWS.
+A timetable for Riga public transport, written in Haskell: find a stop by
+name and see its next departures.
 
 It reads the official [Rīgas Satiksme timetable](https://www.rigassatiksme.lv/en/about-us/publishable-information/open-data/)
-in GTFS format and answers questions about stops, departures and routes.
+in GTFS format. It runs as a command-line tool and as a web page:
+<https://jusanova.github.io/riga-route/>.
 Course project for *Functional Programming*, Transport and Telecommunication
 Institute (TSI).
 
-## Status
+## Features
 
-| Feature | Status |
-| --- | --- |
-| Read stops from the GTFS archive | done |
-| Stop search (no diacritics needed, forgives typos) | done |
-| Stop search web page on GitHub Pages | done |
-| Departures from a stop (web page and command line) | done |
-| Fastest route between two stops | planned |
-| Daily timetable refresh on AWS | planned |
-| Questions in plain language (Amazon Bedrock) | planned |
+- Reads the GTFS archive: stops, routes, trips, stop times and service
+  calendars.
+- Stop search: no Latvian letters needed, typos forgiven.
+- Departures from a stop, for today's date, including holidays and trips
+  that run past midnight.
+- A web page on GitHub Pages with the newest timetable, refreshed daily.
 
 ## Project layout
 
 ```
 riga-route/
 ├── riga-route.cabal        # what to build, with which libraries
-├── src/RigaRoute/          # library: pure logic, no cloud code
+├── src/RigaRoute/          # library: the logic (pure, except reading the file)
 │   ├── Gtfs/Types.hs       #   domain types (Stop, Route, Trip, StopTime, …)
 │   ├── Gtfs/Parse.hs       #   GTFS ZIP/CSV → typed values
 │   ├── Search.hs           #   stop search
